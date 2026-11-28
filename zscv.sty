@@ -51,22 +51,29 @@
 % ---- Signature: one biphasic spike -------------------------------------------
 % The header rule and the spike are one continuous red line. The spike is
 % point-symmetric: a positive lobe, a steep crossing, an equal negative lobe.
-%   f(u) = -h (u/s) exp((1 - |u/s|^p) / p)
-% gives +h at u = -s and -h at u = +s; p = 2 is the derivative of a Gaussian,
-% smaller p makes the peaks sharper.
+%   height  f(u) = -h (u/s) exp((1 - |u/s|^p) / p)
+% gives +h at u = -s and -h at u = +s; p = 2 is the derivative of a Gaussian.
+% The tips are sharpened by pulling x towards each extremum, only near it:
+%   x(u) = u - (1-c) [ (u-s) e^{-((u-s)/l)^2} + (u+s) e^{-((u+s)/l)^2} ]
+% c = 1 leaves the curve as is; smaller c gives sharper tips. Heights and the
+% return to rest are unchanged.
 \newcommand*{\cvspikeat}{9}      % centre of the spike from the left (mm)
 \newcommand*{\cvspikeh}{3.0}     % lobe height (mm)
 \newcommand*{\cvspikes}{0.85}    % lobe offset from the centre (mm)
-\newcommand*{\cvspikep}{1.5}     % sharpness
+\newcommand*{\cvspikep}{1.5}     % lobe shape
+\newcommand*{\cvspikec}{0.45}    % tip sharpening (1 = none)
+\newcommand*{\cvspikel}{0.55}    % reach of the sharpening around each tip (mm)
 \newcommand{\cvspikerule}{%
   \noindent
   \begin{tikzpicture}[x=1mm, y=1mm]
     \pgfmathsetmacro{\cvW}{\linewidth/1mm}
     \draw[accent, line width=0.6pt, line join=round, line cap=round]
       (0,0) -- ({\cvspikeat-7},0)
-      -- plot[domain={\cvspikeat-7}:{\cvspikeat+7}, samples=401, variable=\x]
-           ({\x}, {-\cvspikeh*((\x-\cvspikeat)/\cvspikes)
-                   *exp((1-(abs(\x-\cvspikeat)/\cvspikes)^\cvspikep)/\cvspikep)})
+      -- plot[domain=-7:7, samples=601, variable=\u]
+           ({\cvspikeat + \u - (1-\cvspikec)*(
+                (\u-\cvspikes)*exp(-((\u-\cvspikes)/\cvspikel)^2)
+              + (\u+\cvspikes)*exp(-((\u+\cvspikes)/\cvspikel)^2))},
+            {-\cvspikeh*(\u/\cvspikes)*exp((1-(abs(\u)/\cvspikes)^\cvspikep)/\cvspikep)})
       -- (\cvW,0);
   \end{tikzpicture}\par}
 

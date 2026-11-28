@@ -41,7 +41,7 @@ Macros (defined in `zscv.sty`):
 - One signature element: a single biphasic, point-symmetric spike on the red
   rule under the name (`\cvspikerule` in `zscv.sty`). `\cvspikeat`,
   `\cvspikeh`, `\cvspikes` and `\cvspikep` set its position, height, width and
-  sharpness.
+  lobe shape; `\cvspikec` sharpens the tips without changing the return to rest.
 - Full-width layout, section titles above their content.
 - XCharter for reading; IBM Plex Sans for the name, titles and dates.
 
