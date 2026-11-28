@@ -38,9 +38,10 @@ Macros (defined in `zscv.sty`):
 - One accent colour, TU/e red (RGB 200,25,25, as in the TU/e Beamer theme), only
   on the section titles and the spike under the header; everything else is
   black and neutral grey.
-- One signature element: a single symmetric spike on the red rule under the
-  name (`\cvspikerule` in `zscv.sty`). `\cvspikeat` moves it (mm from the
-  left); `\cvspikeshape` sets its shape, with alternatives listed next to it.
+- One signature element: a single biphasic, point-symmetric spike on the red
+  rule under the name (`\cvspikerule` in `zscv.sty`). `\cvspikeat`,
+  `\cvspikeh`, `\cvspikes` and `\cvspikep` set its position, height, width and
+  sharpness.
 - Full-width layout, section titles above their content.
 - XCharter for reading; IBM Plex Sans for the name, titles and dates.
 
