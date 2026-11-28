@@ -107,7 +107,7 @@
 % \cventry{dates}{role / degree}{organisation}{location or detail}{body}
 \newcommand{\cventry}[5]{%
   \par\noindent
-  {\bfseries #2}\ifx\relax#3\relax\else, #3\fi\hfill{\cvdatefont #1}\par
+  {\bfseries #2}\ifx\relax#3\relax\else, #3\fi\hspace{1.2em plus 1fill}{\cvdatefont #1}\par
   \ifx\relax#4\relax\else\cvdetail{#4}\par\fi
   \ifx\relax#5\relax\else #5\fi
   \vspace{5pt}}
@@ -115,7 +115,7 @@
 % \cvproject{dates}{title}{one-line description}{where}{tools}{body}
 \newcommand{\cvproject}[6]{%
   \par\noindent
-  {\bfseries #2}\ifx\relax#3\relax\else{} -- #3\fi\hfill{\cvdatefont #1}\par
+  {\bfseries #2}\ifx\relax#3\relax\else{} -- #3\fi\hspace{1.2em plus 1fill}{\cvdatefont #1}\par
   \cvdetail{#4\ifx\relax#5\relax\else\cvsep\textit{#5}\fi}\par
   \ifx\relax#6\relax\else #6\fi
   \vspace{4pt}}
