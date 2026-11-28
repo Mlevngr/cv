@@ -1,0 +1,40 @@
+% ---------------------------------------------------------------------------
+% CV of Zhanbo Shen
+%   Build:  latexmk            (or: make)
+%   Output: build/cv.pdf
+% Content lives in sections/*.tex; layout macros in zscv.sty.
+% ---------------------------------------------------------------------------
+\documentclass[10pt]{article}
+\usepackage{zscv}
+
+\hypersetup{
+  pdftitle    = {Zhanbo Shen -- Curriculum Vitae},
+  pdfauthor   = {Zhanbo Shen},
+  pdfsubject  = {CV},
+  pdfkeywords = {neuromorphic, asynchronous, event-driven, spiking neural networks},
+}
+\renewcommand{\cvfootertext}{Zhanbo Shen \textperiodcentered\ \href{https://mlevngr.github.io}{mlevngr.github.io}}
+
+\begin{document}
+
+\cvheader{Zhanbo Shen}
+  {PhD Candidate \textperiodcentered\ Neuromorphic \& Asynchronous Hardware}
+  {%
+    \cvcontact{\faUniversity}{https://www.tue.nl/en/research/research-groups/electronic-systems/neuromorphic-edge-computing-systems-lab}{NECS Lab, Eindhoven University of Technology}\quad
+    \cvcontact{\faEnvelope}{mailto:z.shen1@tue.nl}{z.shen1@tue.nl}\quad
+    \cvcontact{\faGlobe}{https://mlevngr.github.io}{mlevngr.github.io}\\[2pt]
+    \cvcontact{\faGithub}{https://github.com/Mlevngr}{Mlevngr}\quad
+    \cvcontact{\faLinkedin}{https://www.linkedin.com/in/zhanbo-shen}{zhanbo-shen}\quad
+    \cvcontact{\faOrcid}{https://orcid.org/0009-0007-8275-9297}{0009-0007-8275-9297}\quad
+    \cvcontact{\faGraduationCap}{https://scholar.google.com/citations?user=esgE3gcAAAAJ}{Google Scholar}%
+  }
+
+% Reorder, comment out or add sections here.
+\input{sections/summary}
+\input{sections/experience}
+\input{sections/education}
+\input{sections/publications}
+\input{sections/projects}
+\input{sections/skills}
+
+\end{document}

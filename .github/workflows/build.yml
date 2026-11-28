@@ -1,0 +1,55 @@
+# Compile the CV on every push and publish it with GitHub Pages at
+#   https://mlevngr.github.io/cv/Zhanbo_Shen_CV.pdf
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile with latexmk (TeX Live)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv.tex
+
+      - name: Stage the site
+        run: |
+          mkdir -p public
+          cp build/cv.pdf public/Zhanbo_Shen_CV.pdf
+          cp site/index.html public/index.html
+
+      - name: Keep the PDF as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zhanbo_Shen_CV
+          path: public/Zhanbo_Shen_CV.pdf
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}Zhanbo_Shen_CV.pdf
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
